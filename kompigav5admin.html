@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakso Aci Kompiga - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide-in-left {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .scale-in {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.6s ease;
+        }
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .bounce-in {
+            animation: bounceIn 1s ease;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .rotate-on-hover {
+            transition: transform 0.3s ease;
+        }
+        .rotate-on-hover:hover {
+            transform: rotate(5deg);
+        }
+        .glow {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+            to { box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); }
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid white;
+            white-space: nowrap;
+            animation: typing 3s steps(20, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-red-600">🍜 Bakso Aci Kompiga</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-gray-700 hover:text-red-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+                        <a href="#menu" class="text-gray-700 hover:text-red-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Menu</a>
+                        <a href="#about" class="text-gray-700 hover:text-red-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Tentang</a>
+                        <a href="#contact" class="text-gray-700 hover:text-red-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Kontak</a>
+                        <button id="admin-btn" onclick="showAdminLogin()" class="bg-red-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-red-700 transition-colors">Admin</button>
+                        <button id="logout-btn" onclick="adminLogout()" class="bg-gray-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors hidden">Logout</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-red-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#home" class="text-gray-700 hover:text-red-600 block px-3 py-2 rounded-md text-base font-medium">Beranda</a>
+                <a href="#menu" class="text-gray-700 hover:text-red-600 block px-3 py-2 rounded-md text-base font-medium">Menu</a>
+                <a href="#about" class="text-gray-700 hover:text-red-600 block px-3 py-2 rounded-md text-base font-medium">Tentang</a>
+                <a href="#contact" class="text-gray-700 hover:text-red-600 block px-3 py-2 rounded-md text-base font-medium">Kontak</a>
+                <button id="mobile-admin-btn" onclick="showAdminLogin()" class="bg-red-600 text-white block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-red-700 transition-colors">Admin</button>
+                <button id="mobile-logout-btn" onclick="adminLogout()" class="bg-gray-600 text-white block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition-colors hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login Admin</h2>
+            <form id="admin-login-form" onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                    <input type="text" id="admin-username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="admin-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required>
+                </div>
+                <div class="flex justify-between">
+                    <button type="button" onclick="hideAdminLogin()" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">Batal</button>
+                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Login</button>
+                </div>
+            </form>
+            <div class="mt-4 text-sm text-gray-600 text-center">
+                <p>Napa lu? Hadeh</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="fixed inset-0 bg-white z-50 hidden overflow-y-auto">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Panel Admin - Bakso Aci Kompiga</h1>
+                <button onclick="closeAdminPanel()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Tutup Panel</button>
+            </div>
+
+            <!-- Menu Management -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Kelola Menu</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="admin-menu-grid">
+                    <!-- Menu items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Team Management -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Kelola Tim</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6" id="admin-team-grid">
+                    <!-- Team members will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="floating">
+                <div class="text-8xl mb-6">🍜</div>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 typewriter">
+                Bakso Aci Kompiga
+            </h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto">
+                Nikmati kelezatan bakso aci terbaik dengan kuah yang gurih dan bakso yang kenyal. 
+                Cita rasa autentik yang tak terlupakan!
+            </p>
+            <div class="space-x-4">
+                <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" 
+                        class="bg-white text-red-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors glow pulse">
+                    Lihat Menu
+                </button>
+                <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" 
+                        class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-red-600 transition-colors">
+                    Hubungi Kami
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Menu Spesial Kami</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">Cita rasa autentik dalam setiap mangkuk, dibuat dengan resep rahasia keluarga yang telah teruji waktu</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Menu Item 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden scale-in rotate-on-hover w-full max-w-sm mx-auto">
+                    <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                        <span class="text-6xl floating">🥡</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bakso Aci Original</h3>
+                        <p class="text-gray-600 mb-4 text-sm"></p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-600">Rp 8.000</span>
+                            <button class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden scale-in rotate-on-hover w-full max-w-sm mx-auto">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+                        <span class="text-6xl floating">🍜</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bakso Aci Siap Santap</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Siap makan</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-600">Rp 13.000</span>
+                            <button class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-left">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Tentang Bakso Aci Kompiga</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Sejak 2019, Bakso Aci Kompiga telah menjadi destinasi kuliner favorit bagi pecinta makanan tradisional Indonesia. 
+                        Kami bangga menyajikan bakso aci dengan cita rasa autentik yang memadukan kelezatan tradisional dengan 
+                        inovasi modern, menggunakan bahan-bahan pilihan terbaik dan resep rahasia keluarga.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Setiap porsi bakso aci kami diolah dengan penuh dedikasi oleh chef berpengalaman, mulai dari pemilihan 
+                        daging sapi premium, tepung berkualitas tinggi, hingga racikan bumbu rempah nusantara yang memberikan 
+                        sensasi rasa yang tak terlupakan. Komitmen kami adalah menghadirkan pengalaman kuliner yang memuaskan 
+                        dengan standar kebersihan dan kualitas terbaik.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">1+</div>
+                            <div class="text-gray-600">Tahun Pengalaman</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">1000+</div>
+                            <div class="text-gray-600">Pelanggan Puas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center slide-in-right">
+                    <div class="bg-white rounded-xl shadow-lg p-8 bounce-in">
+                        <div class="text-8xl mb-4 floating">👨‍🍳</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Chef Berpengalaman</h3>
+                        <p class="text-gray-600">
+                            Tim chef kami berpengalaman lebih dari 1 tahun dalam mengolah bakso aci 
+                            dengan standar kualitas tinggi dan cita rasa yang konsisten.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tim Kami</h2>
+                <p class="text-xl text-gray-600">Orang-orang hebat di balik kelezatan Bakso Aci Kompiga</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <!-- Team Member 1 -->
+                <div class="text-center card-hover scale-in">
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center shadow-lg pulse">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Anggreani</h3>
+                    <p class="text-red-600 font-medium mb-2">Owner & Head Chef</p>
+                    <p class="text-sm text-gray-600">Pendiri dengan 10+ tahun pengalaman kuliner</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="text-center card-hover scale-in">
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg pulse">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Kartika</h3>
+                    <p class="text-red-600 font-medium mb-2">Kitchen Manager</p>
+                    <p class="text-sm text-gray-600">Ahli dalam mengolah kuah dan bumbu rahasia</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="text-center card-hover scale-in">
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center shadow-lg pulse">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Zaka</h3>
+                    <p class="text-red-600 font-medium mb-2">Sous Chef</p>
+                    <p class="text-sm text-gray-600">Spesialis pembuatan bakso dan aci berkualitas</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="text-center card-hover scale-in">
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center shadow-lg pulse">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Nazreal</h3>
+                    <p class="text-red-600 font-medium mb-2">Service Manager</p>
+                    <p class="text-sm text-gray-600">Memastikan pelayanan terbaik untuk pelanggan</p>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="text-center card-hover scale-in">
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-lg pulse">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Hendika</h3>
+                    <p class="text-red-600 font-medium mb-2">Marketing & Social Media</p>
+                    <p class="text-sm text-gray-600">Mengelola promosi dan media sosial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Apa Kata Pelanggan</h2>
+                <p class="text-xl text-gray-600">Testimoni dari pelanggan setia kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Bakso aci terenak yang pernah saya coba! Kuahnya gurih dan baksonya kenyal banget."
+                    </p>
+                    <div class="font-semibold text-gray-800">- Ari</div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Pelayanan cepat dan rasanya selalu konsisten. Jadi langganan keluarga kami!"
+                    </p>
+                    <div class="font-semibold text-gray-800">- Efendi</div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Harga terjangkau dengan kualitas premium. Recommended banget untuk dicoba!"
+                    </p>
+                    <div class="font-semibold text-gray-800">- Rochimin</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Hubungi Kami</h2>
+                <p class="text-xl text-red-100">Siap melayani pesanan Anda kapan saja</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Alamat</h3>
+                    <p class="text-red-100">Pringapus<br></p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Telepon</h3>
+                    <p class="text-red-100">+62 831-2928-0045</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                    <div class="text-4xl mb-4">⏰</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Jam Buka</h3>
+                    <p class="text-red-100">Setiap Hari<br>08:00 - 22:00</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">WhatsApp</h3>
+                    <button onclick="window.open('https://wa.me/6283129280045', '_blank')" 
+                            class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                        Chat Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-4">🍜 Bakso Aci Kompiga</div>
+                <p class="text-gray-400 mb-4">Cita rasa autentik yang tak terlupakan</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-700">
+                    <p class="text-gray-400">&copy; 2025 Alex. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Admin state
+        let isAdminLoggedIn = false;
+        
+        // Menu data
+        let menuData = [
+            { id: 1, name: 'Bakso Aci Original', price: 15000, description: 'Bakso aci klasik dengan kuah bening yang segar dan bakso kenyal', emoji: '🍜', gradient: 'from-red-400 to-red-600' },
+            { id: 2, name: 'Bakso Aci Pedas', price: 17000, description: 'Varian pedas dengan sambal yang menggigit dan rasa yang mantap', emoji: '🌶️', gradient: 'from-orange-400 to-red-500' },
+            { id: 3, name: 'Bakso Aci Sayuran', price: 18000, description: 'Dilengkapi dengan sayuran segar untuk nutrisi yang seimbang', emoji: '🥬', gradient: 'from-green-400 to-green-600' },
+            { id: 4, name: 'Bakso Aci Keju', price: 20000, description: 'Inovasi terbaru dengan topping keju leleh yang creamy', emoji: '🧀', gradient: 'from-yellow-400 to-orange-500' },
+            { id: 5, name: 'Bakso Aci Spesial', price: 25000, description: 'Paket lengkap dengan berbagai topping dan kuah spesial', emoji: '⭐', gradient: 'from-purple-400 to-purple-600' },
+            { id: 6, name: 'Paket Komplit', price: 22000, description: 'Bakso aci + minuman dingin + kerupuk untuk pengalaman lengkap', emoji: '🥤', gradient: 'from-blue-400 to-blue-600' }
+        ];
+
+        // Team data
+        let teamData = [
+            { id: 1, name: 'Anggreanii', role: 'Owner & Head Chef', description: 'Pendiri dengan 10+ tahun pengalaman kuliner', gradient: 'from-red-400 to-red-600', photo: null },
+            { id: 2, name: 'Kartika', role: 'Kitchen Manager', description: 'Ahli dalam mengolah kuah dan bumbu rahasia', gradient: 'from-blue-400 to-blue-600', photo: null },
+            { id: 3, name: 'Zaka', role: 'Sous Chef', description: 'Spesialis pembuatan bakso dan aci berkualitas', gradient: 'from-green-400 to-green-600', photo: null },
+            { id: 4, name: 'Nazreal', role: 'Service Manager', description: 'Memastikan pelayanan terbaik untuk pelanggan', gradient: 'from-purple-400 to-purple-600', photo: null },
+            { id: 5, name: 'Hendika', role: 'Marketing & Social Media', description: 'Mengelola promosi dan media sosial', gradient: 'from-orange-400 to-orange-600', photo: null }
+        ];
+
+        // Admin functions
+        function showAdminLogin() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            document.getElementById('admin-login-form').reset();
+        }
+
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+
+            if (username === 'alex' && password === 'lex624') {
+                isAdminLoggedIn = true;
+                hideAdminLogin();
+                showAdminPanel();
+                document.getElementById('admin-btn').classList.add('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+                document.getElementById('mobile-admin-btn').classList.add('hidden');
+                document.getElementById('mobile-logout-btn').classList.remove('hidden');
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            closeAdminPanel();
+            document.getElementById('admin-btn').classList.remove('hidden');
+            document.getElementById('logout-btn').classList.add('hidden');
+            document.getElementById('mobile-admin-btn').classList.remove('hidden');
+            document.getElementById('mobile-logout-btn').classList.add('hidden');
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('hidden');
+            renderAdminMenu();
+            renderAdminTeam();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel').classList.add('hidden');
+        }
+
+        function renderAdminMenu() {
+            const grid = document.getElementById('admin-menu-grid');
+            grid.innerHTML = '';
+
+            menuData.forEach(item => {
+                const menuCard = document.createElement('div');
+                menuCard.className = 'bg-gray-50 rounded-xl p-4 border';
+                menuCard.innerHTML = `
+                    <div class="h-32 bg-gradient-to-br ${item.gradient} rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-4xl">${item.emoji}</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">${item.name}</h3>
+                    <p class="text-sm text-gray-600 mb-2">${item.description}</p>
+                    <p class="text-lg font-bold text-red-600 mb-4">Rp ${item.price.toLocaleString()}</p>
+                    <div class="space-y-2">
+                        <input type="text" value="${item.name}" onchange="updateMenuItem(${item.id}, 'name', this.value)" class="w-full px-2 py-1 border rounded text-sm">
+                        <input type="number" value="${item.price}" onchange="updateMenuItem(${item.id}, 'price', this.value)" class="w-full px-2 py-1 border rounded text-sm">
+                        <textarea onchange="updateMenuItem(${item.id}, 'description', this.value)" class="w-full px-2 py-1 border rounded text-sm h-16">${item.description}</textarea>
+                        <input type="text" value="${item.emoji}" onchange="updateMenuItem(${item.id}, 'emoji', this.value)" class="w-full px-2 py-1 border rounded text-sm" placeholder="Emoji">
+                    </div>
+                `;
+                grid.appendChild(menuCard);
+            });
+        }
+
+        function renderAdminTeam() {
+            const grid = document.getElementById('admin-team-grid');
+            grid.innerHTML = '';
+
+            teamData.forEach(member => {
+                const teamCard = document.createElement('div');
+                teamCard.className = 'bg-gray-50 rounded-xl p-4 border text-center';
+                teamCard.innerHTML = `
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <div class="w-24 h-24 bg-gradient-to-br ${member.gradient} rounded-full flex items-center justify-center overflow-hidden">
+                            ${member.photo ? 
+                                `<img src="${member.photo}" alt="${member.name}" class="w-full h-full object-cover rounded-full">` :
+                                `<svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>`
+                            }
+                        </div>
+                        <input type="file" accept="image/*" onchange="updateTeamPhoto(${member.id}, this)" class="absolute inset-0 opacity-0 cursor-pointer">
+                    </div>
+                    <div class="space-y-2">
+                        <input type="text" value="${member.name}" onchange="updateTeamMember(${member.id}, 'name', this.value)" class="w-full px-2 py-1 border rounded text-sm">
+                        <input type="text" value="${member.role}" onchange="updateTeamMember(${member.id}, 'role', this.value)" class="w-full px-2 py-1 border rounded text-sm">
+                        <textarea onchange="updateTeamMember(${member.id}, 'description', this.value)" class="w-full px-2 py-1 border rounded text-sm h-16">${member.description}</textarea>
+                    </div>
+                `;
+                grid.appendChild(teamCard);
+            });
+        }
+
+        function updateMenuItem(id, field, value) {
+            const item = menuData.find(m => m.id === id);
+            if (item) {
+                if (field === 'price') {
+                    item[field] = parseInt(value);
+                } else {
+                    item[field] = value;
+                }
+                updatePublicMenu();
+            }
+        }
+
+        function updateTeamMember(id, field, value) {
+            const member = teamData.find(t => t.id === id);
+            if (member) {
+                member[field] = value;
+                updatePublicTeam();
+            }
+        }
+
+        function updateTeamPhoto(id, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const member = teamData.find(t => t.id === id);
+                    if (member) {
+                        member.photo = e.target.result;
+                        updatePublicTeam();
+                        renderAdminTeam();
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updatePublicMenu() {
+            const menuSection = document.querySelector('#menu .grid');
+            menuSection.innerHTML = '';
+
+            menuData.forEach(item => {
+                const menuCard = document.createElement('div');
+                menuCard.className = 'card-hover bg-white rounded-xl shadow-lg overflow-hidden scale-in rotate-on-hover w-full max-w-sm mx-auto';
+                menuCard.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br ${item.gradient} flex items-center justify-center">
+                        <span class="text-6xl floating">${item.emoji}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">${item.name}</h3>
+                        <p class="text-gray-600 mb-4 text-sm">${item.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-600">Rp ${item.price.toLocaleString()}</span>
+                            <button class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+                `;
+                menuSection.appendChild(menuCard);
+            });
+
+            // Re-attach order button functionality
+            attachOrderButtons();
+        }
+
+        function updatePublicTeam() {
+            const teamSection = document.querySelector('#about + section .grid');
+            teamSection.innerHTML = '';
+
+            teamData.forEach(member => {
+                const teamCard = document.createElement('div');
+                teamCard.className = 'text-center card-hover scale-in';
+                teamCard.innerHTML = `
+                    <div class="w-32 h-32 mx-auto mb-4">
+                        <div class="w-32 h-32 bg-gradient-to-br ${member.gradient} rounded-full flex items-center justify-center shadow-lg pulse overflow-hidden">
+                            ${member.photo ? 
+                                `<img src="${member.photo}" alt="${member.name}" class="w-full h-full object-cover rounded-full">` :
+                                `<svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>`
+                            }
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">${member.name}</h3>
+                    <p class="text-red-600 font-medium mb-2">${member.role}</p>
+                    <p class="text-sm text-gray-600">${member.description}</p>
+                `;
+                teamSection.appendChild(teamCard);
+            });
+        }
+
+        function attachOrderButtons() {
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.trim() === 'Pesan') {
+                    button.addEventListener('click', function() {
+                        const menuItem = this.closest('.card-hover').querySelector('h3').textContent;
+                        const price = this.closest('.card-hover').querySelector('.text-lg').textContent;
+                        const message = `Halo! Saya ingin memesan ${menuItem} dengan harga ${price}. Terima kasih!`;
+                        const whatsappUrl = `https://wa.me/620000?text=${encodeURIComponent(message)}`;
+                        window.open(whatsappUrl, '_blank');
+                    });
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    if (mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Initial order button functionality
+        attachOrderButtons();
+
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-red-600');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-red-600');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a26259275b4685',t:'MTc1NDM1NTkwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
